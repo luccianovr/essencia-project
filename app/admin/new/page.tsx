@@ -15,15 +15,7 @@ export default function NewProductPage() {
           </h1>
         </div>
 
-        <form action={createProduct} className="flex flex-col gap-5">
-          <ProductFields />
-          <button
-            type="submit"
-            className="bg-gold text-dark font-sans font-medium py-3 rounded hover:opacity-90 transition-opacity"
-          >
-            Guardar producto
-          </button>
-        </form>
+        <ProductFields action={createProduct} />
       </div>
     </main>
   );

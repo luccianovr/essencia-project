@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { supabase, mapProduct } from "@/lib/supabase";
+import { supabase } from "@/lib/supabase";
+import { mapProduct } from "@/lib/catalog";
 import { updateProduct } from "@/app/admin/actions";
 import { ProductFields } from "@/app/admin/_components/ProductFields";
+
+export const dynamic = "force-dynamic";
 
 export default async function EditProductPage({
   params,
@@ -17,8 +20,7 @@ export default async function EditProductPage({
 
   if (error || !data) notFound();
 
-  const product = mapProduct(data as Record<string, unknown>);
-  const updateWithId = updateProduct.bind(null, product.id);
+  const product = mapProduct(data);
 
   return (
     <main className="min-h-screen bg-dark text-gold-lt p-6">
@@ -32,15 +34,7 @@ export default async function EditProductPage({
           </h1>
         </div>
 
-        <form action={updateWithId} className="flex flex-col gap-5">
-          <ProductFields product={product} disableId />
-          <button
-            type="submit"
-            className="bg-gold text-dark font-sans font-medium py-3 rounded hover:opacity-90 transition-opacity"
-          >
-            Guardar cambios
-          </button>
-        </form>
+        <ProductFields action={updateProduct.bind(null, product.id)} product={product} />
       </div>
     </main>
   );

@@ -12,7 +12,11 @@ export function DeleteButton({ id, name }: DeleteButtonProps) {
     if (!confirm(`¿Eliminar "${name}"? Esta acción no se puede deshacer.`)) {
       return;
     }
-    await deleteProduct(id);
+    try {
+      await deleteProduct(id);
+    } catch {
+      alert("No se pudo eliminar. Intentá de nuevo.");
+    }
   }
 
   return (

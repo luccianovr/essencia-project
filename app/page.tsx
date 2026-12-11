@@ -1,4 +1,5 @@
-import { supabase, mapProduct } from "@/lib/supabase";
+import { supabase } from "@/lib/supabase";
+import { mapProduct } from "@/lib/catalog";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";

@@ -1,5 +1,7 @@
 # Supabase Products + Admin Panel — Design Spec
 
+> Reemplazado parcialmente por `2026-12-10-catalog-admin-refactor-design.md`.
+
 **Date:** 2026-06-22
 **Project:** Essencia Perfumería
 **Status:** Approved

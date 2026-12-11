@@ -1,14 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
+import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   if (
     pathname.startsWith("/admin") &&
     !pathname.startsWith("/admin/login")
   ) {
-    const session = request.cookies.get("admin_session");
-    if (!session?.value) {
+    const secret = process.env.ADMIN_SESSION_SECRET;
+    const ok =
+      !!secret && (await verifySessionToken(request.cookies.get(SESSION_COOKIE)?.value, secret));
+    if (!ok) {
       return NextResponse.redirect(new URL("/admin/login", request.url));
     }
   }

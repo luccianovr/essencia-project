@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { supabase, mapProduct } from "@/lib/supabase";
+import { supabase } from "@/lib/supabase";
+import { mapProduct, formatPrice } from "@/lib/catalog";
 import { logout } from "@/app/admin/actions";
 import { DeleteButton } from "@/app/admin/_components/DeleteButton";
 
@@ -9,11 +10,7 @@ const STATUS_LABELS: Record<string, string> = {
   "out-of-stock": "Sin stock",
 };
 
-const BADGE_LABELS: Record<string, string> = {
-  new: "Nuevo",
-  low: "Bajo",
-  out: "Sin stock",
-};
+export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
   const { data, error } = await supabase
@@ -58,7 +55,7 @@ export default async function AdminPage() {
                 <th className="text-left px-4 py-3 font-normal">Precio</th>
                 <th className="text-left px-4 py-3 font-normal">Stock</th>
                 <th className="text-left px-4 py-3 font-normal">Estado</th>
-                <th className="text-left px-4 py-3 font-normal">Badge</th>
+                <th className="text-left px-4 py-3 font-normal">Nuevo</th>
                 <th className="px-4 py-3" />
               </tr>
             </thead>
@@ -70,13 +67,13 @@ export default async function AdminPage() {
                 >
                   <td className="px-4 py-3 text-muted">{product.brand}</td>
                   <td className="px-4 py-3 text-gold-lt">{product.name}</td>
-                  <td className="px-4 py-3 text-gold">{product.price}</td>
+                  <td className="px-4 py-3 text-gold">{formatPrice(product.price)}</td>
                   <td className="px-4 py-3">{product.stockCount}</td>
                   <td className="px-4 py-3 text-muted">
                     {STATUS_LABELS[product.stockStatus] ?? product.stockStatus}
                   </td>
                   <td className="px-4 py-3 text-muted">
-                    {product.badge ? BADGE_LABELS[product.badge] : "—"}
+                    {product.isNew ? "Sí" : "—"}
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex gap-3 justify-end">
