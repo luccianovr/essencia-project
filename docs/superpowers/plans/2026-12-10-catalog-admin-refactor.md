@@ -175,7 +175,7 @@ Contenido del SQL (idempotente, todo con `if not exists` / `on conflict do nothi
 - `insert into storage.buckets (id, name, public) values ('product-images','product-images', true) on conflict (id) do nothing;` — sin policies de escritura (sólo service role).
 
 `next.config.mjs`:
-- `images.remotePatterns: [{ protocol: "https", hostname: new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname, pathname: "/storage/v1/object/public/**" }]`
+- `images.remotePatterns: [{ protocol: "https", hostname: new URL(process.env.SUPABASE_URL).hostname, pathname: "/storage/v1/object/public/**" }]`
 - `experimental.serverActions.bodySizeLimit: "5mb"`
 
 - [ ] **Paso 1:** Escribir ambos archivos.

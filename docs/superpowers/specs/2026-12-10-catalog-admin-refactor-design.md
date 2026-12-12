@@ -124,8 +124,8 @@ Columnas: Marca, Nombre, Precio (formateado), Stock, Estado (derivado), Nuevo (s
 ## 7. Variables de entorno
 
 ```env
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_URL=
+SUPABASE_PUBLISHABLE_KEY=
 SUPABASE_SERVICE_ROLE_KEY=      # server-only
 ADMIN_PASSWORD=
 ADMIN_SESSION_SECRET=           # nueva, ≥ 32 chars aleatorios
