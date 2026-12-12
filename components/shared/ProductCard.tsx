@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { cn } from "@/lib/cn";
+import { formatPrice } from "@/lib/catalog";
 import type { Product } from "@/types";
 
 const BADGE_CLASSES = {
@@ -81,7 +82,7 @@ export function ProductCard({ product }: ProductCardProps) {
       {/* Footer */}
       <div className="flex items-center justify-between px-5 py-4 border-t border-white/[0.07] flex-wrap gap-2">
         <div>
-          <div className="text-gold-lt text-xl font-serif">{product.price}</div>
+          <div className="text-gold-lt text-xl font-serif">{formatPrice(product.price)}</div>
           <div className="text-muted text-xs font-sans mt-0.5">
             {product.volume} ml · {product.concentration}
           </div>
